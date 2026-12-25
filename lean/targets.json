@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508",
-      "source": {
-        "revision": "69fad2090b16a1f676ec420218b6bfa7946f3932",
-        "path": "README.md",
-        "sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Zhi-Wei Sun, OEIS A390818, revision nine, lines two through five, the first one hundred counts and their definition. The offset is on line twenty-six.",
-        "prior_credit": "Zhi-Wei Sun supplied the counts and posed the questions. The positive practical number convention follows gblacher2, and eltociear separated the two conjectures. Smaran Reddy Damugatla reports finite existence checks for both conjectures."
-      },
       "reading": {
         "en": {
           "statement": "Call a positive integer $m$ practical if every integer from $1$ through $m$ is a sum of distinct positive divisors of $m$. Let $D$ consist of $1$ and all odd primes. For $n\\ge1$, let $a(n)$ count ordered quadruples $(p,q,r,s)$ with $p,q,r\\in D$ and $s$ a positive integer such that $2s$ is practical and\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\nFor $1\\le n\\le100$ the counts, in order, are as follows.\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$",
@@ -35,7 +23,43 @@
           "title": "孙智伟的素数与实用数限制下的表示数",
           "value": "四个位置分别计数，既核对取值限制，也检验重复取值时的计数方式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Position zero represents input one. Each coordinate has a finite bound from its nonnegative summand.",
+        "correspondence": {
+          "conclusion": "The number of ordered representations at each input equals the given value.",
+          "correspondence": "A duplicate-free list of positive divisors with a prescribed sum implements the subset condition for a practical number. The empty list realizes zero. The primality test requires at least two and excludes every divisor other than one and the number itself. One is separately allowed. All allowed prime parameters are odd and at least one. Subtraction is therefore exact and the shifted squares are divisible by four. A list with no duplicate quadruples consists exactly of the solutions. Its length is the required count. The index starts at zero and is shifted forward by one.",
+          "definitions": "Choose three parameters independently from one and the odd primes. The final square has positive integer base whose double is practical. The positions are ordered.",
+          "hypotheses": "The first hundred positive integers.",
+          "reviewer": "site-review-8YA-HkdsO1y1N2Fl6RhvAwNGCmzMcjgZFxdpxvB92vM",
+          "scope": "Position zero represents input one. Each coordinate has a finite bound from its nonnegative summand.",
+          "source_statement": "Call a positive integer $m$ practical if every integer from $1$ through $m$ is a sum of distinct positive divisors of $m$. Let $D$ consist of $1$ and all odd primes. For $n\\ge1$, let $a(n)$ count ordered quadruples $(p,q,r,s)$ with $p,q,r\\in D$ and $s$ a positive integer such that $2s$ is practical and\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\nFor $1\\le n\\le100$ the counts, in order, are as follows.\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$"
+        },
+        "dependencies": "Natural numbers, divisors, lists without duplicates, sums, order and powers.",
+        "domains": "Choose three parameters independently from one and the odd primes. The final square has positive integer base whose double is practical. The positions are ordered.",
+        "evidence": {
+          "audit_sha256": "73987955b9c6751813e744187010abe9c0006a3ec0642fb2701885881dad556c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21db38f20488ea9640da3d8ce37a992f5d47617474f6b21b3291e73468414c33"
+        },
+        "nonvacuity": "Input one uses four ones since two is practical. The first three summands then vanish and the last square is one.",
+        "preparer": "site-publication-69fad2090b16a1f676ec420218b6bfa7946f3932",
+        "reviewer": "site-review-8YA-HkdsO1y1N2Fl6RhvAwNGCmzMcjgZFxdpxvB92vM",
+        "source_sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94",
+        "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A390818, revision nine, lines two through five, the first one hundred counts and their definition. The offset is on line twenty-six.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun supplied the counts and posed the questions. The positive practical number convention follows gblacher2, and eltociear separated the two conjectures. Smaran Reddy Damugatla reports finite existence checks for both conjectures.",
+        "revision": "69fad2090b16a1f676ec420218b6bfa7946f3932",
+        "sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94"
+      },
+      "state": "ready",
+      "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508"
     }
   }
 }
