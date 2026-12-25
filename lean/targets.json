@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-071635-1882-SunPrimePracticalCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508",
+      "source": {
+        "revision": "69fad2090b16a1f676ec420218b6bfa7946f3932",
+        "path": "README.md",
+        "sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A390818, revision nine, lines two through five, the first one hundred counts and their definition. The offset is on line twenty-six.",
+        "prior_credit": "Zhi-Wei Sun supplied the counts and posed the questions. The positive practical number convention follows gblacher2, and eltociear separated the two conjectures. Smaran Reddy Damugatla reports finite existence checks for both conjectures."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a positive integer $m$ practical if every integer from $1$ through $m$ is a sum of distinct positive divisors of $m$. Let $D$ consist of $1$ and all odd primes. For $n\\ge1$, let $a(n)$ count ordered quadruples $(p,q,r,s)$ with $p,q,r\\in D$ and $s$ a positive integer such that $2s$ is practical and\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\nFor $1\\le n\\le100$ the counts, in order, are as follows.\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$",
+          "title": "Sun’s counts with prime and practical number restrictions",
+          "value": "The counts distinguish representations by all four coordinates. This tests both the restrictions and the treatment of repeated values."
+        },
+        "zh": {
+          "statement": "若从 $1$ 到 $m$ 的每个整数都能表示为正整数 $m$ 的若干互异正约数之和，就称 $m$ 为实用数。令 $D$ 由 $1$ 和所有奇素数组成。 对正整数 $n$，令 $a(n)$ 为满足下述条件的有序四元组 $(p,q,r,s)$ 的个数。要求 $p,q,r\\in D$，$s$ 是正整数，$2s$ 是实用数，并且\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\n当 $1\\le n\\le100$ 时，计数按下标递增依次为\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$",
+          "title": "孙智伟的素数与实用数限制下的表示数",
+          "value": "四个位置分别计数，既核对取值限制，也检验重复取值时的计数方式。"
+        }
+      }
+    }
+  }
 }
