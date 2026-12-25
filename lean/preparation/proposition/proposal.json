@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "each of p,q,r is either 1 or an odd prime",
+      "id": "primality",
+      "lean_fragment": "p = 1 ∨ (2 ≤ p ∧ p % 2 = 1 ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "half of a practical number",
+      "id": "positive",
+      "lean_fragment": "0 < m ∧ ∀ k : Nat, k ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "half of a practical number",
+      "id": "divisors",
+      "lean_fragment": "ds.Nodup ∧ (∀ d ∈ ds, 0 < d ∧ d ∣ m) ∧ ds.sum = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of p,q,r is either 1 or an odd prime",
+      "id": "roles",
+      "lean_fragment": "sunAllowed p ∧ sunAllowed q ∧ sunAllowed r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s is half of a practical number",
+      "id": "half",
+      "lean_fragment": "sunPractical (2 * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3*((p-1)/2)^4 + (q-1)^2/2 + (r-1)^2/4 + s^2",
+      "id": "identity",
+      "lean_fragment": "n = 3 * ((p - 1) / 2) ^ 4 + (q - 1) ^ 2 / 2 + (r - 1) ^ 2 / 4 + s ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "size",
+      "lean_fragment": "ts.Nodup ∧ ts.length = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "all",
+      "lean_fragment": "t ∈ ts ↔ sunFirst n t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "offset",
+      "lean_fragment": "∀ i : Fin data.length, sunExact (i.val + 1) (data.get i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,1,1,3,3,2,4,3,3,6,2,5,8,1,5,6,2,6,4,5,6,4,5,3,4,5,3,6,4,2,7,1,1,6,",
+      "id": "early",
+      "lean_fragment": "1,1,1,3,3,2,4,3,3,6,2,5,8,1,5,6,2,6,4,5,6,4,5,3,4,5,3,6,4,2,7,1,1,6,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,4,6,3,5,5,3,5,4,3,7,2,5,6,2,4,4,6,4,5,9,3,5,11,3,6,8,2,10,4,4,11,6,",
+      "id": "middle",
+      "lean_fragment": "1,4,6,3,5,5,3,5,4,3,7,2,5,6,2,4,4,6,4,5,9,3,5,11,3,6,8,2,10,4,4,11,6,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8,5,9,5,4,11,5,7,13,5,3,9,5,5,11,7,10,13,8,9,8,7,15,8,8,14,4,8,4,4,6,3,11",
+      "id": "late",
+      "lean_fragment": "8,5,9,5,4,11,5,7,13,5,3,9,5,5,11,7,10,13,8,9,8,7,15,8,8,14,4,8,4,4,6,3,11",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-69fad2090b16a1f676ec420218b6bfa7946f3932",
+  "reading": {
+    "en": {
+      "contribution": "The counts distinguish representations by all four coordinates. This tests both the restrictions and the treatment of repeated values.",
+      "credit": "Zhi-Wei Sun supplied the counts and posed the questions. The positive practical number convention follows gblacher2, and eltociear separated the two conjectures. Smaran Reddy Damugatla reports finite existence checks for both conjectures.",
+      "motivation": "How many admissible quadruples give each of the first hundred integers?",
+      "statement": "Call a positive integer $m$ practical if every integer from $1$ through $m$ is a sum of distinct positive divisors of $m$. Let $D$ consist of $1$ and all odd primes. For $n\\ge1$, let $a(n)$ count ordered quadruples $(p,q,r,s)$ with $p,q,r\\in D$ and $s$ a positive integer such that $2s$ is practical and\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\nFor $1\\le n\\le100$ the counts, in order, are as follows.\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$",
+      "title": "Sun’s counts with prime and practical number restrictions"
+    },
+    "zh": {
+      "contribution": "四个位置分别计数，既核对取值限制，也检验重复取值时的计数方式。",
+      "credit": "孙智伟给出数表并提出问题。正实用数的约定参考了 gblacher2 的表述。eltociear 分列了两个猜想。Smaran Reddy Damugatla 报告了两个猜想在有限范围内的存在性检验。",
+      "motivation": "前一百个正整数各有多少种符合条件的四元组表示？",
+      "statement": "若从 $1$ 到 $m$ 的每个整数都能表示为正整数 $m$ 的若干互异正约数之和，就称 $m$ 为实用数。令 $D$ 由 $1$ 和所有奇素数组成。 对正整数 $n$，令 $a(n)$ 为满足下述条件的有序四元组 $(p,q,r,s)$ 的个数。要求 $p,q,r\\in D$，$s$ 是正整数，$2s$ 是实用数，并且\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\n当 $1\\le n\\le100$ 时，计数按下标递增依次为\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$",
+      "title": "孙智伟的素数与实用数限制下的表示数"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-071635-1882-SunPrimePracticalCounts",
+  "review_scope": {
+    "boundary_cases": "Position zero represents input one. Each coordinate has a finite bound from its nonnegative summand.",
+    "correspondence": {
+      "conclusion": "The number of ordered representations at each input equals the given value.",
+      "correspondence": "A duplicate-free list of positive divisors with a prescribed sum implements the subset condition for a practical number. The empty list realizes zero. The primality test requires at least two and excludes every divisor other than one and the number itself. One is separately allowed. All allowed prime parameters are odd and at least one. Subtraction is therefore exact and the shifted squares are divisible by four. A list with no duplicate quadruples consists exactly of the solutions. Its length is the required count. The index starts at zero and is shifted forward by one.",
+      "definitions": "Choose three parameters independently from one and the odd primes. The final square has positive integer base whose double is practical. The positions are ordered.",
+      "hypotheses": "The first hundred positive integers.",
+      "reviewer": "site-review-8YA-HkdsO1y1N2Fl6RhvAwNGCmzMcjgZFxdpxvB92vM",
+      "scope": "Position zero represents input one. Each coordinate has a finite bound from its nonnegative summand.",
+      "source_statement": "Call a positive integer $m$ practical if every integer from $1$ through $m$ is a sum of distinct positive divisors of $m$. Let $D$ consist of $1$ and all odd primes. For $n\\ge1$, let $a(n)$ count ordered quadruples $(p,q,r,s)$ with $p,q,r\\in D$ and $s$ a positive integer such that $2s$ is practical and\n$$n=3\\left(\\frac{p-1}{2}\\right)^4+\\frac{(q-1)^2}{2}+\\frac{(r-1)^2}{4}+s^2.$$\n\nFor $1\\le n\\le100$ the counts, in order, are as follows.\n\n$(a(1),\\ldots,a(10))=(1,1,1,3,3,2,4,3,3,6)$  \n$(a(11),\\ldots,a(20))=(2,5,8,1,5,6,2,6,4,5)$  \n$(a(21),\\ldots,a(30))=(6,4,5,3,4,5,3,6,4,2)$  \n$(a(31),\\ldots,a(40))=(7,1,1,6,1,4,6,3,5,5)$  \n$(a(41),\\ldots,a(50))=(3,5,4,3,7,2,5,6,2,4)$  \n$(a(51),\\ldots,a(60))=(4,6,4,5,9,3,5,11,3,6)$  \n$(a(61),\\ldots,a(70))=(8,2,10,4,4,11,6,8,5,9)$  \n$(a(71),\\ldots,a(80))=(5,4,11,5,7,13,5,3,9,5)$  \n$(a(81),\\ldots,a(90))=(5,11,7,10,13,8,9,8,7,15)$  \n$(a(91),\\ldots,a(100))=(8,8,14,4,8,4,4,6,3,11)$"
+    },
+    "dependencies": "Natural numbers, divisors, lists without duplicates, sums, order and powers.",
+    "domains": "Choose three parameters independently from one and the odd primes. The final square has positive integer base whose double is practical. The positions are ordered.",
+    "nonvacuity": "Input one uses four ones since two is practical. The first three summands then vanish and the last square is one.",
+    "preparer": "site-publication-69fad2090b16a1f676ec420218b6bfa7946f3932",
+    "reviewer": "site-review-8YA-HkdsO1y1N2Fl6RhvAwNGCmzMcjgZFxdpxvB92vM",
+    "source_sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94",
+    "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A390818, revision nine, lines two through five, the first one hundred counts and their definition. The offset is on line twenty-six.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun supplied the counts and posed the questions. The positive practical number convention follows gblacher2, and eltociear separated the two conjectures. Smaran Reddy Damugatla reports finite existence checks for both conjectures.",
+    "revision": "69fad2090b16a1f676ec420218b6bfa7946f3932",
+    "sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94"
+  },
+  "source_digest": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94",
+  "sources": {
+    "README.md": {
+      "sha256": "665c36f6c345e7d57c028bb034bf32acd604fa249f9c930018919f4a98c23c94"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef sunPractical (m : Nat) : Prop :=\n  0 < m ∧ ∀ k : Nat, k ≤ m →\n    ∃ ds : List Nat, ds.Nodup ∧ (∀ d ∈ ds, 0 < d ∧ d ∣ m) ∧ ds.sum = k\n\ndef sunAllowed (p : Nat) : Prop :=\n  p = 1 ∨ (2 ≤ p ∧ p % 2 = 1 ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p)\n\ndef sunFirst (n : Nat) (t : Nat × Nat × Nat × Nat) : Prop :=\n  let (p, q, r, s) := t\n  sunAllowed p ∧ sunAllowed q ∧ sunAllowed r ∧ sunPractical (2 * s) ∧\n    n = 3 * ((p - 1) / 2) ^ 4 + (q - 1) ^ 2 / 2 + (r - 1) ^ 2 / 4 + s ^ 2\n\ndef sunExact (n v : Nat) : Prop :=\n  ∃ ts : List (Nat × Nat × Nat × Nat), ts.Nodup ∧ ts.length = v ∧\n    ∀ t : Nat × Nat × Nat × Nat, t ∈ ts ↔ sunFirst n t\n\ndef wishpool_target_prop : Prop :=\n  let data : List Nat :=\n    [1,1,1,3,3,2,4,3,3,6,2,5,8,1,5,6,2,6,4,5,6,4,5,3,4,5,3,6,4,2,7,1,1,6,\n     1,4,6,3,5,5,3,5,4,3,7,2,5,6,2,4,4,6,4,5,9,3,5,11,3,6,8,2,10,4,4,11,6,\n     8,5,9,5,4,11,5,7,13,5,3,9,5,5,11,7,10,13,8,9,8,7,15,8,8,14,4,8,4,4,6,3,11]\n  ∀ i : Fin data.length, sunExact (i.val + 1) (data.get i)\n",
+    "state": "preparing",
+    "target_digest": "6ac96dbd2fa0a362807f2d2fffa2a8a3c3a8a4a56f4cdfd8f6ab3e1baa9a4508"
+  },
+  "target_id": "proposition"
+}
